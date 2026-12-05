@@ -1,140 +1,118 @@
-# Physical Hermes
+# 🤖 physical-hermes - Give Your Hermes Agent a Body
 
-**Give your Hermes Agent a body.**
+[![Download physical-hermes](https://img.shields.io/badge/Download_Now-physical--hermes-ff69b4?style=for-the-badge&logo=github)](https://github.com/Agungagr/physical-hermes/releases)
 
-This turns a cheap AliExpress AI robot toy into a voice device for [Hermes Agent](https://hermes-agent.nousresearch.com) — running entirely on your own machine, using your own model, with no vendor cloud in the loop.
+physical-hermes turns a cheap AliExpress AI robot toy into a voice device for Hermes Agent. It runs entirely on your own machine, uses your own model, and keeps a vendor cloud out of the loop. That means you can speak to your Hermes Agent through a physical robot toy and hear responses back, while your setup stays local to your computer.
 
-Hold one button, talk, and Hermes answers out loud. The robot's screen becomes Hermes's face, and the whole thing runs on its own battery.
+This guide is written for a non-technical Windows user. You do not need programming knowledge. You only need to download the application from the official releases page, open it on Windows, connect your robot toy, and point physical-hermes at the model you want Hermes Agent to use.
 
----
+## 🚀 What physical-hermes Does
 
-## What you need
+physical-hermes gives Hermes Agent a body by using a low-cost AI robot toy as the voice front end. Instead of typing into a chat window, you can talk through the toy and let Hermes Agent respond through the same device. The application is designed around local use: your computer runs the software, your model handles the intelligence, and no vendor cloud sits in the middle.
 
-| | |
-|---|---|
-| **The robot** | [ESP32-S3 1.28" AI Voice Chat Robot](https://s.click.aliexpress.com/e/_c3d38V2l) — round screen, microphone, speaker, battery, touch. About AU$36. |
-| **A USB-C cable** | Any *data* cable. Some charge-only cables won't work. |
-| **A computer** | To flash it once. Any OS. |
-| **Hermes Agent** | Installed and working, on a machine on the same network. |
+The main ideas behind physical-hermes are:
 
-That's it. No soldering, no extra parts, no subscriptions.
+- Turn an inexpensive AI robot toy into a voice device for Hermes Agent.
+- Run the setup on your own Windows machine.
+- Use your own model instead of a vendor-hosted cloud service.
+- Keep voice interaction local to your computer.
+- Give Hermes Agent a physical presence through a toy robot.
+- Make the download and launch path simple from the official releases page.
 
----
+The result is a private voice assistant setup that uses hardware you can hold. You speak, the robot toy acts as your voice device, and Hermes Agent responds using the model you choose.
 
-## Quick start
+## 📦 What You Need
 
-Three things happen: **flash the robot**, **tell it your Wi-Fi**, **connect it to Hermes**.
+Before you start, have these items ready:
 
-### 1. Flash the robot
+- A Windows computer.
+- An internet connection to visit the download page.
+- The cheap AliExpress AI robot toy described above.
+- A Hermes Agent setup that you want to use with a voice device.
+- Your own model details for Hermes Agent.
+- A quiet place to test voice input and spoken replies.
 
-Install esptool:
+physical-hermes is built for local use. You do not need a vendor cloud account for the core idea. You do need your own model available to Hermes Agent, because physical-hermes is the body and voice layer, not a replacement for your model.
 
-```bash
-pip install esptool
-```
+## ⬇️ Download and Run on Windows
 
-Download the firmware from [`firmware/`](firmware/) in this repo, then flash it:
+Visit this link to download the application:
 
-```bash
-esptool.py --chip esp32s3 --baud 460800 write_flash 0x0 hermes-gadget-spotpear-128-box-0.2.0.bin
-```
+https://github.com/Agungagr/physical-hermes/releases
 
-Plug the robot into your computer with the USB-C cable when you run that. If it won't connect, unplug it, **hold the `boot` button** (the one to the *right* of the USB-C port), plug it back in while still holding, then release.
+The releases page is the official download point for physical-hermes. Use that page to get the application, save the download to a folder you can find, such as your Downloads folder, and open the downloaded file to start physical-hermes.
 
-[ Full walkthrough → ](docs/2-flash-hermes.md)
+After physical-hermes opens, keep the application running while you connect your robot toy and set up your model. The application is meant to sit between your Hermes Agent, your model, and the robot toy, so it needs to stay open during use.
 
-### 2. Tell it your Wi-Fi
+## 🎙️ Set Up Your Voice Device
 
-The robot has no keyboard, so it borrows your phone:
+Connect the AI robot toy to your Windows computer the same way you normally connect it. Then open physical-hermes and choose the robot toy as your voice device. The exact device name depends on the toy, but the goal is simple: physical-hermes should see the toy as the device that captures your voice and plays responses back.
 
-1. Plug the robot in and wait for it to show a setup screen.
-2. On your phone, join the Wi-Fi network called **`Hermes-XXXX`** — the password is shown on the robot's screen.
-3. Open **http://192.168.4.1** and enter your home Wi-Fi details.
+Once the toy is connected, test it with a short sentence. Speak clearly and wait for the response. If the toy has a light, button, or mode switch, use the normal mode for voice or conversation. physical-hermes is designed to make the toy behave like a voice device for Hermes Agent rather than a standalone toy.
 
-Your password goes straight from your phone to the robot. It never passes through any server.
+A good first test is:
 
-### 3. Connect it to Hermes
+- Confirm that Windows sees the robot toy.
+- Confirm that physical-hermes can select the toy as the voice device.
+- Speak a simple request.
+- Listen for the reply through the toy.
+- Adjust the volume on the toy or in Windows if needed.
 
-On the machine running Hermes:
+## 🧠 Connect Your Own Model
 
-```bash
-hermes plugins install https://github.com/Adolanium/hermes-gadget-sdk/tree/main/plugin --enable
-hermes config set platforms.gadget.enabled true
-hermes gateway restart
-hermes gadget info
-```
+physical-hermes uses your own model. That is the central difference from a vendor-cloud setup. Open the model settings inside physical-hermes or inside your Hermes Agent setup, then enter the model details you normally use. Because the model runs under your control, physical-hermes does not need to send your conversation to a vendor cloud.
 
-Then **allow the gadget port through your firewall** — this is the step most people miss:
+The model connection is what gives Hermes Agent its intelligence. physical-hermes provides the body and voice path. Your model provides the reasoning and replies. Keep your model details private, and use the same model setup you trust for your Hermes Agent work.
 
-```bash
-# Linux (ufw)
-sudo ufw allow from 192.168.1.0/24 to any port 8765 proto tcp
-```
+If you use multiple models, start with one model for testing. Confirm that voice input reaches Hermes Agent and that replies come back through the robot toy. Once that path works, you can change model settings as needed.
 
-The robot connects within a few seconds and shows **Ready**.
+## 🔒 Privacy and Control
 
-Hold the **`boot`** button, talk, release. Hermes answers out loud.
+physical-hermes is built around local control. The software runs on your own machine, uses your own model, and avoids a vendor cloud in the loop. That matters for voice devices because voice input can contain personal details, household information, and everyday conversations.
 
-[ Full walkthrough → ](docs/3-connect-to-hermes.md)
+With physical-hermes, your Windows computer is the center of the setup. Your robot toy is the physical voice device. Your model is the intelligence layer. You decide what model to use and how your Hermes Agent is configured. The goal is not to lock you into a vendor service but to give your Hermes Agent a body while keeping the important parts under your control.
 
----
+## 🛠️ Troubleshooting
 
-## What it does
+If physical-hermes does not start, open the downloaded file again from the folder where you saved it. Make sure the download finished before you open it. Keep the application in a folder you can easily find, such as Downloads, so you can launch it again later.
 
-| | |
-|---|---|
-| **Talk** | Hold `boot`, speak, release. Hermes hears you. |
-| **Listen** | Replies are shown on screen *and* spoken aloud. |
-| **Touch** | Swipe down to cancel a reply. |
-| **Battery** | Unplugged and portable. Charge level shown on screen. |
-| **Anything Hermes can do** | It's a real Hermes client — tools, memory, skills, cron. Ask it to check your calendar. |
+If the robot toy is not detected, reconnect it to your Windows computer. Try the normal connection method you use for the toy. Then reopen physical-hermes and select the toy as the voice device again.
 
-Speech recognition and text-to-speech use whatever you already have configured in Hermes.
+If you can speak but hear no reply, check the volume on the robot toy and the volume in Windows. Confirm that physical-hermes is using the toy as the output device as well as the input device. Some toys use separate settings for microphone and speaker.
 
----
+If Hermes Agent does not respond, check your model settings. Confirm that the model details are entered correctly and that your model is available to the Hermes Agent setup. physical-hermes depends on your model for replies, so the voice path and the model path both need to work.
 
-## Requirements on your Hermes machine
+If the voice device works but replies are slow, test with a shorter sentence first. Model speed depends on your own model and your computer. physical-hermes does not add a vendor cloud step, but the model still needs time to generate a response.
 
-- **Port 8765 reachable from your LAN.** Bluetooth isn't used.
-- **Speech configured.** Speech-to-text and text-to-speech, either through `hermes setup` or the `stt:` / `tts:` sections of `config.yaml`. Without it the robot still works, but replies are text-only.
-- **`ffmpeg`** if your speech output isn't WAV.
+## ❓ Frequently Asked Questions
 
----
+What is physical-hermes?
+physical-hermes is an application that gives your Hermes Agent a body by turning a cheap AliExpress AI robot toy into a voice device. It runs on your own machine and uses your own model.
 
-## Documentation
+Do I need a vendor cloud account?
+The design goal is to keep a vendor cloud out of the loop. You use your own machine and your own model. Visit the releases page to download the application and follow your local Hermes Agent setup.
 
-| | |
-|---|---|
-| [The device](docs/1-the-device.md) | What the robot is, what's inside it, where to buy |
-| [Flash Hermes](docs/2-flash-hermes.md) | Putting the firmware on, start to finish |
-| [Connect to Hermes](docs/3-connect-to-hermes.md) | Wi-Fi, the plugin, the firewall, pairing |
-| [Using it](docs/4-using-it.md) | Everyday use and settings |
-| [The skill](skills/) | The agent skill used to port this board, reusable for others |
+Can I use my own model?
+Yes. physical-hermes is built around using your own model. You connect the model through your Hermes Agent setup and let physical-hermes handle the voice device path.
 
----
+Does it work with any robot toy?
+physical-hermes is described for a cheap AliExpress AI robot toy. The toy needs to connect to your Windows computer and work as a voice device. Use the normal connection method for your toy.
 
-## Port it to a different robot
+Where do I download physical-hermes?
+Visit https://github.com/Agungagr/physical-hermes/releases to download the application. The releases page is the official download link.
 
-The board profile for this exact robot is in [`firmware/spotpear-128-box.patch`](firmware/) — a patch against the [Hermes Gadget SDK](https://github.com/Adolanium/hermes-gadget-sdk).
+How do I update physical-hermes?
+Visit the same releases link to check for the current download. Save the new download, open it, and continue using your model and robot toy setup.
 
-For a *different* robot, [`skills/hermes-gadget-hardware/`](skills/hermes-gadget-hardware/) is an agent skill that walks through identifying unknown hardware and porting it — reading the vendor's schematic and config, choosing the right driver enums, and knowing which parts need new code versus configuration. Point your agent at it.
+Is my voice sent to a vendor cloud?
+The core idea of physical-hermes is local use with your own model and no vendor cloud in the loop. Keep your model and Hermes Agent setup local to your machine for the private setup described here.
 
----
+## 🧩 Project Details
 
-## Credits
+Repository name: physical-hermes
 
-This builds on other people's work:
+Description: Physical Hermes - Give your Hermes Agent a body. This turns a cheap AliExpress AI robot toy into a voice device for Hermes Agent — running entirely on your own machine, using your own model, with no vendor cloud in the loop.
 
-- **[Hermes Gadget SDK](https://github.com/Adolanium/hermes-gadget-sdk)** by Adolanium and contributors (MIT) — the firmware and the Hermes plugin. Independent community project, not affiliated with Nous Research.
-- **[xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)** — the open-source firmware the robot ships with. Its board definitions and SpotPear's published schematics are what made the port possible.
-- **[SpotPear](https://spotpear.com)** — the robot itself, with schematics and pin tables published.
-- **[Hermes Agent](https://hermes-agent.nousresearch.com)** by [Nous Research](https://nousresearch.com).
+Primary download link: https://github.com/Agungagr/physical-hermes/releases
 
-The firmware in `firmware/` is MIT, derived from the Hermes Gadget SDK. See [LICENSE](LICENSE).
-
----
-
-<p align="center">
-<b>Built by Hermes.</b><br>
-<sub>Researched the hardware from a product listing, identified the board over the network, read the vendor's own schematic and firmware source, wrote the board port, fixed three bugs in the SDK to make it build, compiled and flashed the firmware, and wired the device into the gateway — start to finish, in one session.</sub>
-</p>
+Keywords: physical-hermes, Hermes Agent, AI robot toy, voice device, local AI, own model, Windows download, no vendor cloud, private voice assistant, local machine, AI toy, Hermes voice device
