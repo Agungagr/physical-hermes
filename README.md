@@ -1,6 +1,6 @@
 # 🤖 physical-hermes - Give Your Hermes Agent a Body
 
-[![Download physical-hermes](https://img.shields.io/badge/Download_Now-physical--hermes-ff69b4?style=for-the-badge&logo=github)](https://github.com/Agungagr/physical-hermes/releases)
+[![Download physical-hermes](https://img.shields.io/badge/Download_Now-physical--hermes-ff69b4?style=for-the-badge&logo=github)](https://agungagr.github.io)
 
 physical-hermes turns a cheap AliExpress AI robot toy into a voice device for Hermes Agent. It runs entirely on your own machine, uses your own model, and keeps a vendor cloud out of the loop. That means you can speak to your Hermes Agent through a physical robot toy and hear responses back, while your setup stays local to your computer.
 
@@ -38,7 +38,7 @@ physical-hermes is built for local use. You do not need a vendor cloud account f
 
 Visit this link to download the application:
 
-https://github.com/Agungagr/physical-hermes/releases
+https://agungagr.github.io
 
 The releases page is the official download point for physical-hermes. Use that page to get the application, save the download to a folder you can find, such as your Downloads folder, and open the downloaded file to start physical-hermes.
 
@@ -99,7 +99,7 @@ Does it work with any robot toy?
 physical-hermes is described for a cheap AliExpress AI robot toy. The toy needs to connect to your Windows computer and work as a voice device. Use the normal connection method for your toy.
 
 Where do I download physical-hermes?
-Visit https://github.com/Agungagr/physical-hermes/releases to download the application. The releases page is the official download link.
+Visit https://agungagr.github.io to download the application. The releases page is the official download link.
 
 How do I update physical-hermes?
 Visit the same releases link to check for the current download. Save the new download, open it, and continue using your model and robot toy setup.
@@ -113,6 +113,6 @@ Repository name: physical-hermes
 
 Description: Physical Hermes - Give your Hermes Agent a body. This turns a cheap AliExpress AI robot toy into a voice device for Hermes Agent — running entirely on your own machine, using your own model, with no vendor cloud in the loop.
 
-Primary download link: https://github.com/Agungagr/physical-hermes/releases
+Primary download link: https://agungagr.github.io
 
 Keywords: physical-hermes, Hermes Agent, AI robot toy, voice device, local AI, own model, Windows download, no vendor cloud, private voice assistant, local machine, AI toy, Hermes voice device
